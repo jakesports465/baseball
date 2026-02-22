@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ubl
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 120 app:app
+    envVars:
+      - key: UBL_DB_PATH
+        value: /data/ubl.db
+    disk:
+      name: ubl-data
+      mountPath: /data
+      sizeGB: 1
